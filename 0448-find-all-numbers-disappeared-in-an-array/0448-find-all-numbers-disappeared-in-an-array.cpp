@@ -1,15 +1,21 @@
 class Solution {
 public:
     vector<int> findDisappearedNumbers(vector<int>& nums) {
-        int n = nums.size();
-        unordered_map<int, int> freq;
-        vector<int> ans;
-
+        // mark the numbers that are present
         for (int i = 0; i < nums.size(); i++) {
-            freq[nums[i]]++;
+            int index = abs(nums[i]) - 1;
+
+            if (nums[index] > 0) {
+                nums[index] = -nums[index];
+            }
         }
-        for (int i = 1; i <= nums.size(); i++) {
-            if (freq[i] == 0) ans.push_back(i);
+
+        // append the missing numbers to the ans array
+        vector<int> ans;
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] > 0) {
+                ans.push_back(i+1);
+            }
         }
 
         return ans;
